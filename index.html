@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>20/12 ✨🐽</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Modo nocturno + paleta de rosas */
+            
+            --bg-color: #121216;          /* Fondo nocturno oscuro */
+            --bg-dot: #2b212a;            /* Puntitos sutiles de fondo */
+            --card-bg: #1c1a22;           /* Tarjeta principal noche */
+            --card-inner: #24202c;        /* Fondo de cada minijuego */
+            --primary: #f48fb1;           /* Rosa principal */
+            --primary-light: #f8bbd0;     /* Rosa claro brillante para títulos */
+            --primary-dark: #c2185b;      /* Rosa profundo para bordes/sombra */
+            --pink-soft-bg: #2d1e29;      /* Fondo oscuro rosado para notas con clip */
+            --border-pink: #59334b;       /* Borde rosa apagado */
+            --text-color: #f4eaf0;        /* Texto claro legible en nocturno */
+            --text-muted: #c9b5c2;        /* Texto secundario */
+
+            /* Aciertos (verde) y errores (rojo) solo para opciones/inputs */
+
+            --success-bg: #1f5f3a;
+            --success-border: #38a169;
+            --success-text: #e6ffed;
+
+            --error-bg: #5c1f24;
+            --error-border: #e53e3e;
+            --error-text: #ffe5e5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+            color: var(--text-color);
+            line-height: 1.55;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Barra de navegación en modo nocturno */
+        nav {
+            background-color: rgba(24, 21, 30, 0.96);
+            backdrop-filter: blur(8px);
+            padding: 10px 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            border-bottom: 2px solid var(--primary-dark);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-brand {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s;
+            line-height: 1.2;
+        }
+
+        .nav-brand:active {
+            transform: scale(0.97);
+            color: var(--primary);
+        }
+
+        /* Partículas de confeti detrás de la tarta (izquierda) */
+
+        .confetti-piece {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            width: 7px;
+            height: 7px;
+            border-radius: 2px;
+            pointer-events: none;
+            z-index: -1;
+            animation: confetti-burst 0.8s ease-out forwards;
+        }
+
+        @keyframes confetti-burst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) rotate(0deg) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) rotate(360deg) scale(0.4);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+        }
+
+        .nav-btn {
+            flex: 1;
+            max-width: 120px;
+            background: transparent;
+            border: 2px solid var(--border-pink);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-light);
+            padding: 8px 10px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .nav-btn.active {
+            background-color: var(--primary);
+            color: #1c1218;
+            border-color: var(--primary);
+            box-shadow: 0 3px 10px rgba(244, 143, 177, 0.3);
+        }
+
+        /* Contenedor principal */
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 14px auto;
+            padding: 0 12px;
+            flex: 1;
+        }
+
+        /* Control de vistas */
+
+        .view-section {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 20px 14px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+            border: 2px solid var(--border-pink);
+            animation: fadeIn 0.35s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-light);
+            text-align: center;
+            line-height: 1.15;
+        }
+
+        h1 {
+            font-size: 2.35rem;
+            margin-bottom: 14px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+    
+        /*ESTILO DE NOTA CON CLIP (NOCTURNO ROSA)*/
+   
+        .nota-clip {
+            position: relative;
+            background: var(--pink-soft-bg);
+            border-left: 6px solid var(--primary);
+            border-top: 1px solid var(--border-pink);
+            border-right: 1px solid var(--border-pink);
+            border-bottom: 1px solid var(--border-pink);
+            border-radius: 14px;
+            padding: 22px 16px 18px 16px;
+            margin: 22px 4px 24px 4px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        /* Hoja rosa profunda inclinada detrás */
+
+        .nota-clip::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: var(--primary-dark);
+            border-radius: 14px;
+            transform: rotate(-1.5deg);
+            z-index: -1;
+            opacity: 0.45;
+        }
+
+        .nota-clip .nota-titulo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.65rem;
+            color: var(--primary-light);
+            margin-bottom: 4px;
+            padding-right: 45px;
+        }
+
+        .nota-clip .nota-subtexto {
+            font-size: 0.92rem;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .clip-svg {
+            position: absolute;
+            top: -18px;
+            right: 22px;
+            width: 34px;
+            height: 50px;
+            transform: rotate(12deg);
+            filter: drop-shadow(1px 2px 3px rgba(0, 0, 0, 0.5));
+            pointer-events: none;
+        }
+
+        .cerdito {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.35rem;
+            pointer-events: none;
+        }
+
+        /* 1. Vista Principal: Carta */
+
+        .carta-texto {
+            font-size: 0.98rem;
+            font-style: italic;
+            white-space: pre-line;
+            color: var(--text-color);
+            line-height: 1.55;
+        }
+
+        .firma {
+            text-align: right;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.7rem;
+            color: var(--primary);
+            margin-top: 16px;
+            line-height: 1.25;
+        }
+
+        /* 2. Vista Minijuegos */
+
+        .games-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .game-card {
+            background: var(--card-inner);
+            border: 2px solid var(--border-pink);
+            border-radius: 16px;
+            padding: 16px 14px;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+
+        .game-card.completed {
+            border-color: var(--primary);
+            background: var(--pink-soft-bg);
+        }
+
+        .game-tag {
+            display: inline-block;
+            background: var(--primary-dark);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .game-question {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .option-btn {
+            width: 100%;
+            background: var(--card-bg);
+            border: 2px solid var(--border-pink);
+            padding: 12px 14px;
+            border-radius: 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            line-height: 1.35;
+        }
+
+        .option-btn:active:not(:disabled) {
+            background: var(--pink-soft-bg);
+            border-color: var(--primary);
+            transform: scale(0.99);
+        }
+
+        /* Acierto en verde */
+
+        .option-btn.correct {
+            background: var(--success-bg);
+            color: var(--success-text);
+            border-color: var(--success-border);
+        }
+
+        /* Error en rojo */
+
+        .option-btn.wrong {
+            background: var(--error-bg);
+            color: var(--error-text);
+            border-color: var(--error-border);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Pistas y mensajes al acertar o errar SIEMPRE en rosa principal */
+
+        .game-feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-style: italic;
+            font-weight: 600;
+            color: var(--primary);
+            display: none;
+            line-height: 1.4;
+        }
+
+        /* Estilos específicos para el juego de ordenar (Juego 8) */
+
+        .order-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            background: var(--card-bg);
+            border: 2px solid var(--border-pink);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+
+        .order-controls {
+            display: flex;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .order-controls button {
+            background: var(--pink-soft-bg);
+            border: 1px solid var(--primary);
+            color: var(--primary-light);
+            border-radius: 8px;
+            width: 34px;
+            height: 34px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .order-controls button:active {
+            background: var(--primary);
+            color: #1c1218;
+        }
+
+        .check-order-btn {
+            width: 100%;
+            background: var(--primary);
+            color: #1c1218;
+            border: 2px solid var(--primary-light);
+            padding: 12px 18px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .check-order-btn:active {
+            background: var(--primary-dark);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Estilos Juego 9 (Palabra Secreta) */
+
+        .hint-btn {
+            background: var(--pink-soft-bg);
+            color: var(--primary-light);
+            border: 2px solid var(--primary);
+        }
+
+        .secret-input-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .secret-input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 2px solid var(--border-pink);
+            background: var(--card-bg);
+            color: var(--text-color);
+            font-family: 'Quicksand', sans-serif;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.2s, background-color 0.2s;
+        }
+
+        .secret-input::placeholder {
+            color: var(--text-muted);
+            opacity: 0.7;
+        }
+
+        .secret-input:focus {
+            border-color: var(--primary);
+        }
+
+        .secret-input.wrong {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        /* Estilos Juego 10 (Minipuzzle 3x3 adaptable) */
+
+        .puzzle-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+        }
+
+        .puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+            width: 100%;
+            max-width: 285px;
+            aspect-ratio: 1 / 1;
+            background: var(--bg-color);
+            padding: 4px;
+            border-radius: 12px;
+            border: 2px solid var(--border-pink);
+        }
+
+        .puzzle-piece {
+            width: 100%;
+            height: 100%;
+            background-size: 300% 300%;
+            background-repeat: no-repeat;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.15s, outline 0.15s;
+        }
+
+        .puzzle-piece.selected {
+            outline: 3px solid var(--primary);
+            transform: scale(0.93);
+            z-index: 2;
+        }
+
+        /* 3. Vista Sala Habbo */
+
+        .habbo-box {
+            text-align: center;
+            padding: 26px 16px;
+            background: linear-gradient(135deg, var(--card-inner) 0%, var(--pink-soft-bg) 100%);
+            border-radius: 18px;
+            border: 2px dashed var(--primary);
+        }
+
+        .habbo-icon {
+            font-size: 3.2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .habbo-btn {
+            display: inline-block;
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px 20px;
+            background-color: var(--primary);
+            color: #1c1218;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: 50px;
+            border: 2px solid var(--primary-light);
+            box-shadow: 0 5px 15px rgba(244, 143, 177, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .habbo-btn:active {
+            background-color: var(--primary-dark);
+            color: #ffffff;
+            transform: scale(0.98);
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--primary);
+            padding: 14px 12px 22px 12px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- BARRA DE NAVEGACIÓN -->
+
+<nav>
+    <a class="nav-brand" onclick="mostrarSeccion('carta', this)">🎂 ¡Felicidadeeeees!</a>
+    <div class="nav-links">
+        <button class="nav-btn active" onclick="mostrarSeccion('carta', this)">Notita</button>
+        <button class="nav-btn" onclick="mostrarSeccion('juegos', this)">¿Jugamos?</button>
+        <button class="nav-btn" onclick="mostrarSeccion('sala', this)">Habbo</button>
+    </div>
+</nav>
+
+<div class="container">
+
+    <!-- SECCIÓN PRINCIPAL: CARTA DE FELICITACIÓN -->
+
+    <section id="vista-carta" class="view-section active">
+        <h1>Mi arepita tostada</h1>
+        
+        <div class="nota-clip">
+            <svg class="clip-svg" viewBox="0 0 24 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 12V31C16 34.3137 13.3137 37 10 37C6.68629 37 4 34.3137 4 31V9C4 4.58172 7.58172 1 12 1C16.4183 1 20 4.58172 20 9V28" 
+                      stroke="#f8bbd0" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="cerdito">🐽</span>
+
+            <div class="carta-texto">
+            ¡Ay, qué noche tan preciosa, es la noche de tu día, todo lleno de alegría en esta fecha natal!
+                
+            Hoy es un día muy importante, quería hacerte un detalle especial para tí con un toque personal.
+            Siempre te diré q ambos días estén tan cerquita se ve irónico y casual; tal vez por eso lo sienta tan especial.
+
+            Hemos tenido varias formas de ser juntos desde que nos conocemos, pero creo poder decir que esta es una de las más bonitas. Gracias por permitirme ser parte de tu día a día.
+            
+            <div class="firma">
+            Con cariño, 
+            Gloria 
+            Te quiero burda</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN: 10 MINIJUESGOS SOBRE NOSOTROS -->
+
+    <section id="vista-juegos" class="view-section">
+        <h2>Unos pocos juegos, ¿por qué no?</h2>
+
+        <div class="nota-clip">
+            <svg class="clip-svg" viewBox="0 0 24 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16 12V31C16 34.3137 13.3137 37 10 37C6.68629 37 4 34.3137 4 31V9C4 4.58172 7.58172 1 12 1C16.4183 1 20 4.58172 20 9V28" 
+                      stroke="#f8bbd0" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <span class="cerdito">🐽</span>
+
+            <div class="nota-titulo" id="scoreboard">
+                Puntuación: <span id="score-count">0</span> / 10
+            </div>
+            <p class="nota-subtexto">
+                A ver cuánta memoria tienes ya con esta edad... ¡hasta con un pedazo minipuzzle final, locura!
+            </p>
+        </div>
+
+        <div class="games-list" id="games-container">
+            
+        </div>
+    </section>
+
+    <!-- SECCIÓN: SALA HABBO -->
+
+    <section id="vista-sala" class="view-section">
+        <div class="habbo-box">
+            <span class="habbo-icon">H A B B O</span>
+            <h2>✨🤍🎁</h2>
+            <p class="subtitle">He hecho una pequeña salita para celebrar, entra cuando quieras</p>
+            
+            <a href="https://www.habbo.es/room/126198008" target="_blank" class="habbo-btn">
+                Amos pa la sala ahora
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    Sagittarius rules 🏹
+</footer>
+
+<script>
+
+    // - 1 NAVEGACIÓN ENTRE PESTAÑAS
+
+    function mostrarSeccion(idSeccion, botonPulsado) {
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+
+        document.getElementById('vista-' + idSeccion).classList.add('active');
+
+        if (botonPulsado && botonPulsado.classList.contains('nav-btn')) {
+            botonPulsado.classList.add('active');
+        } else {
+            document.querySelector('.nav-btn').classList.add('active');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // - 2 CONFIGURACIÓN DE LOS 10 MINIJUEGOS
+    
+    const juegosTest = [
+        {
+            etiqueta: "Minijuego 1 · Primera vez",
+            pregunta: "¿En qué hotel nos conocimos?",
+            opciones: [
+                "Habbo",
+                "Hobbaz",
+                "Kubbo"
+            ],
+            correcta: 2,
+            mensajeAcierto: "Así es, yo estaba con Auri construyendo, llegaste a la sala, me dijiste que: 'mi look parecía de Habbo', y desde ahí."
+        },
+        {
+            etiqueta: "Minijuego 2 · ¿Quién...?",
+            pregunta: "¿Quién de los dos suele decir siempre: 'Esque soy sagitario'?",
+            opciones: [
+                "Claramente tú 🫩",
+                "Yo, lo admito",
+                "Los dos por igual"
+            ],
+            correcta: 0,
+            mensajeAcierto: "¡Yassss! Adoro el momento q me respodes con: 'Yo también puedo decir eso, eh' JAJA"
+        },
+        {
+            etiqueta: "Minijuego 3 · 2 verdades y 1 mentira",
+            pregunta: "Encuentra la MENTIRA sobre nosotros:",
+            opciones: [
+                "Tenemos gustos musicales casi iguales",
+                "¿Tiramos la toalla?",
+                "Nuetras emociones chocan, pero se complementan"
+            ],
+            correcta: 1,
+            mensajeAcierto: "No señor, estamos compromentidos en un nosotros 🦆"
+        },
+        {
+            etiqueta: "Minijuego 4 · Mal recuerdo",
+            pregunta: "¿Cuál es el animal q Jesús no puede ni ver?",
+            opciones: [
+                "Patitos",
+                "Higuanas/Salamandras",
+                "Ratones"
+            ],
+            correcta: 1,
+            mensajeAcierto: "Me meoo con el trauma que tienes de esa pecera con salamandras yendo hacia ti"
+        },
+        {
+            etiqueta: "Minijuego 5 · Adivina por emojis",
+            pregunta: "Qué plan nuestro describen estos emojis: 🐶👨🏽‍❤️‍💋‍👩🏻🏡✈️🌎",
+            opciones: [
+                "Tener nuestra petfamily, recorrer el mundo, ¿casarnos?",
+                "Vivir cada uno su vida",
+                "Volvernos traders en Habbo"
+            ],
+            correcta: 0,
+            mensajeAcierto: "Pato lavida"
+        },
+        {
+            etiqueta: "Minijuego 6 · Piensa rápido",
+            pregunta: "Si tuvieras que apostar: ¿qué prefiero yo cuando estoy sobrepensando?",
+            opciones: [
+                "Salir a correr a las 7 de la mañana",
+                "Escuchar podcast de como volverme rica en Habbo",
+                "Limpiar toda la casa a fondo"
+            ],
+            correcta: 2,
+            mensajeAcierto: "Totalmente, si no puedo ordenar la mente, ordeno mi zona segura"
+        },
+        {
+            etiqueta: "Minijuego 7 · Sí o no",
+            pregunta: "Aunque pasemos un día sin hablar mucho, cuando retomamos la charla nos ponemos al día y sigue siendo con el mismo cariño",
+            opciones: [
+                "Una verdad como un templo 🙂‍↕️",
+                "No señorita 🙂‍↔️"
+            ],
+            correcta: 0,
+            mensajeAcierto: "Te quiero"
+        }
+    ];
+
+    // Minijuego 8: Ordenar cronológicamente
+
+    const eventosCronologicos = [
+        "Creación de los tramos del laberinto old en Hobbaz",
+        "El día que empezamos a hablar seguido",
+        "Primera vez que jugamos un puzzle"
+    ];
+
+    // Minijuego 9: 3 Palabras secretas (si falla una, pasa a la siguiente)
+    
+    const PALABRAS_SECRETAS = [
+        {
+            pregunta: "Anime robo-futurista de dos temporadas",
+            pista: "Me recomendaste verla con mamá, final muy tiste",
+            respuesta: "Cyberpunk"
+        },
+        {
+            pregunta: "Saga de videojuegos nacida en 1996 en Japón",
+            pista: "Tiene personajes míticos como Ash o Pikachu. Recuerda la tilde en la 'E'",
+            respuesta: "Pokémon"
+        },
+        {
+            pregunta:  "Nombre del pingüino protagonista de 'Locos por el surf'",
+            pista: "Empieza por 'C'",
+            respuesta: "Cody"
+        }
+    ];
+
+    // Minijuego 10: Foto del minipuzzle 3x3
+
+    const IMAGEN_PUZZLE = "Bananas.jpeg";
+
+
+    // LÓGICA DE RENDERIZADO DE LOS 10 MINIJUEGOS
+
+    let puntuacion = 0;
+
+    function actualizarMarcador() {
+        document.getElementById('score-count').textContent = puntuacion;
+        if (puntuacion === 10) {
+            document.getElementById('scoreboard').innerHTML = 
+                "🏆 ¡10 / 10! ¡Reto completado! Te ganaste unos besotes en el qlote";
+        }
+    }
+
+    function cargarMinijuegos() {
+        const container = document.getElementById('games-container');
+
+        juegosTest.forEach((juego) => {
+            const card = document.createElement('div');
+            card.className = 'game-card';
+
+            const tag = document.createElement('span');
+            tag.className = 'game-tag';
+            tag.textContent = juego.etiqueta;
+
+            const q = document.createElement('div');
+            q.className = 'game-question';
+            q.textContent = juego.pregunta;
+
+            const optsDiv = document.createElement('div');
+            optsDiv.className = 'options-grid';
+
+            const feedback = document.createElement('div');
+            feedback.className = 'game-feedback';
+
+            juego.opciones.forEach((textoOpt, idxOpt) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = textoOpt;
+
+                btn.onclick = () => {
+                    if (idxOpt === juego.correcta) {
+                        btn.classList.add('correct');
+                        feedback.textContent = juego.mensajeAcierto;
+                        feedback.style.display = 'block';
+                        card.classList.add('completed');
+                        optsDiv.querySelectorAll('button').forEach(b => b.disabled = true);
+                        puntuacion++;
+                        actualizarMarcador();
+                    } else {
+                        btn.classList.add('wrong');
+                        btn.disabled = true;
+                        feedback.textContent = "¡Casi, casi!";
+                        feedback.style.display = 'block';
+                    }
+                };
+
+                optsDiv.appendChild(btn);
+            });
+
+            card.appendChild(tag);
+            card.appendChild(q);
+            card.appendChild(optsDiv);
+            card.appendChild(feedback);
+            container.appendChild(card);
+        });
+
+        // - MINIJUEGO 8: LÍNEA TEMPORAL
+
+        const card8 = document.createElement('div');
+        card8.className = 'game-card';
+        card8.innerHTML = `
+            <span class="game-tag">Minijuego 8 · Línea Temporal</span>
+            <div class="game-question">Ordena estos 3 momentos del más antiguo (arriba) al más reciente (abajo):</div>
+            <div class="order-list" id="order-list"></div>
+            <button class="check-order-btn" id="check-order-btn">Comprobar orden</button>
+            <div class="game-feedback" id="order-feedback"></div>
+        `;
+        container.appendChild(card8);
+
+        let estadoActual = [eventosCronologicos[2], eventosCronologicos[0], eventosCronologicos[1]];
+        const orderList = document.getElementById('order-list');
+
+        function renderOrderList(bloqueado = false) {
+            orderList.innerHTML = '';
+            estadoActual.forEach((texto, index) => {
+                const item = document.createElement('div');
+                item.className = 'order-item';
+                item.innerHTML = `<span>${index + 1}. ${texto}</span>`;
+
+                if (!bloqueado) {
+                    const controls = document.createElement('div');
+                    controls.className = 'order-controls';
+
+                    if (index > 0) {
+                        const upBtn = document.createElement('button');
+                        upBtn.textContent = '↑';
+                        upBtn.onclick = () => {
+                            [estadoActual[index - 1], estadoActual[index]] = [estadoActual[index], estadoActual[index - 1]];
+                            renderOrderList();
+                        };
+                        controls.appendChild(upBtn);
+                    }
+                    if (index < estadoActual.length - 1) {
+                        const downBtn = document.createElement('button');
+                        downBtn.textContent = '↓';
+                        downBtn.onclick = () => {
+                            [estadoActual[index + 1], estadoActual[index]] = [estadoActual[index], estadoActual[index + 1]];
+                            renderOrderList();
+                        };
+                        controls.appendChild(downBtn);
+                    }
+                    item.appendChild(controls);
+                }
+                orderList.appendChild(item);
+            });
+        }
+
+        renderOrderList();
+
+        document.getElementById('check-order-btn').onclick = function() {
+            const feedback = document.getElementById('order-feedback');
+            const esCorrecto = estadoActual.every((val, i) => val === eventosCronologicos[i]);
+
+            if (esCorrecto) {
+                feedback.textContent = "¡Ole ole! Pedazo memoria tienes pa tu edad";
+                feedback.style.display = 'block';
+                card8.classList.add('completed');
+                this.disabled = true;
+                this.style.opacity = '0.6';
+                renderOrderList(true);
+                puntuacion++;
+                actualizarMarcador();
+            } else {
+                feedback.textContent = "¡Casi, casi! Piensa un poquito más detallado";
+                feedback.style.display = 'block';
+            }
+        };
+
+        // - MINIJUEGO 9: PALABRA SECRETA (CON 3 PALABRAS Y PISTA)
+        let indicePalabraActual = 0;
+
+        const card9 = document.createElement('div');
+        card9.className = 'game-card';
+        card9.innerHTML = `
+            <span class="game-tag">Minijuego 9 · Palabra Secreta</span>
+            <div class="game-question" id="secret-question">${PALABRAS_SECRETAS[0].pregunta}</div>
+            <div style="margin-bottom: 10px;">
+                <button class="check-order-btn hint-btn" id="secret-hint-btn">💡 Pista</button>
+                <div class="game-feedback" id="secret-hint-text" style="margin-top: 8px; display: none;"></div>
+            </div>
+            <div class="secret-input-row">
+                <input type="text" id="secret-input" class="secret-input" placeholder="Escribe la respuesta aquí...">
+                <button class="check-order-btn" id="secret-btn">Comprobar</button>
+            </div>
+            <div class="game-feedback" id="secret-feedback"></div>
+        `;
+        container.appendChild(card9);
+
+        document.getElementById('secret-hint-btn').onclick = function() {
+            const hintText = document.getElementById('secret-hint-text');
+            hintText.textContent = PALABRAS_SECRETAS[indicePalabraActual].pista;
+            hintText.style.display = 'block';
+        };
+
+        document.getElementById('secret-btn').onclick = function() {
+            const input = document.getElementById('secret-input');
+            const questionEl = document.getElementById('secret-question');
+            const feedback = document.getElementById('secret-feedback');
+            const hintText = document.getElementById('secret-hint-text');
+            const hintBtn = document.getElementById('secret-hint-btn');
+            const respuestaCorrecta = PALABRAS_SECRETAS[indicePalabraActual].respuesta.toLowerCase();
+
+            if (input.value.trim().toLowerCase() === respuestaCorrecta) {
+                input.classList.remove('wrong');
+                feedback.textContent = "¡Bingo señores!";
+                feedback.style.display = 'block';
+                card9.classList.add('completed');
+                input.disabled = true;
+                this.disabled = true;
+                hintBtn.disabled = true;
+                this.style.opacity = '0.6';
+                hintBtn.style.opacity = '0.6';
+                puntuacion++;
+                actualizarMarcador();
+            } else {
+                input.classList.add('wrong');
+                indicePalabraActual = (indicePalabraActual + 1) % PALABRAS_SECRETAS.length;
+                questionEl.textContent = PALABRAS_SECRETAS[indicePalabraActual].pregunta;
+                hintText.style.display = 'none';
+                feedback.textContent = "¡Opa, esa no era! Probemos con otra palabra";
+                feedback.style.display = 'block';
+                input.value = '';
+            }
+        };
+
+        // - MINIJUEGO 10: MINIPUZZLE 3x3 
+
+        const card10 = document.createElement('div');
+        card10.className = 'game-card';
+        card10.innerHTML = `
+            <span class="game-tag">Minijuego 10 · Minipuzzle</span>
+            <div class="game-question">Toca dos piezas para intercambiarlas y completar nuestra foto:</div>
+            <div class="puzzle-wrapper">
+                <div class="puzzle-board" id="puzzle-board"></div>
+            </div>
+            <div class="game-feedback" id="puzzle-feedback"></div>
+        `;
+        container.appendChild(card10);
+
+        const board = document.getElementById('puzzle-board');
+        let currentOrder = [4, 1, 7, 0, 8, 2, 6, 3, 5];
+        let selectedIndex = null;
+        let puzzleSolved = false;
+
+        function renderPuzzle() {
+            board.innerHTML = '';
+            currentOrder.forEach((pieceId, index) => {
+                const piece = document.createElement('div');
+                piece.className = 'puzzle-piece';
+                if (selectedIndex === index) piece.classList.add('selected');
+
+                const col = pieceId % 3;
+                const row = Math.floor(pieceId / 3);
+                piece.style.backgroundImage = `url('${IMAGEN_PUZZLE}')`;
+                piece.style.backgroundPosition = `${col * 50}% ${row * 50}%`;
+
+                piece.onclick = () => {
+                    if (puzzleSolved) return;
+                    if (selectedIndex === null) {
+                        selectedIndex = index;
+                    } else if (selectedIndex === index) {
+                        selectedIndex = null;
+                    } else {
+                        [currentOrder[selectedIndex], currentOrder[index]] = [currentOrder[index], currentOrder[selectedIndex]];
+                        selectedIndex = null;
+                        checkPuzzleWin();
+                    }
+                    renderPuzzle();
+                };
+
+                board.appendChild(piece);
+            });
+        }
+
+        function checkPuzzleWin() {
+            const isWin = currentOrder.every((val, idx) => val === idx);
+            if (isWin && !puzzleSolved) {
+                puzzleSolved = true;
+                const feedback = document.getElementById('puzzle-feedback');
+                feedback.textContent = "¡Bananas amorosas! Fotaza 🤍🍌";
+                feedback.style.display = 'block';
+                card10.classList.add('completed');
+                puntuacion++;
+                actualizarMarcador();
+            }
+        }
+
+        renderPuzzle();
+    }
+
+    cargarMinijuegos();
+
+
+    // CONFETI MULTICOLOR DETRÁS DE LA TARTA (AL TOCAR O PASAR EL RATÓN)
+
+    const brandLink = document.querySelector('.nav-brand');
+    const confettiColors = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#f48fb1', '#ff66b2'];
+
+    function lanzarConfeti() {
+        for (let i = 0; i < 20; i++) {
+            const piece = document.createElement('span');
+            piece.classList.add('confetti-piece');
+
+            const color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+            piece.style.backgroundColor = color;
+
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 28 + Math.random() * 42;
+            piece.style.setProperty('--tx', Math.cos(angle) * distance + 'px');
+            piece.style.setProperty('--ty', Math.sin(angle) * distance + 'px');
+
+            if (Math.random() > 0.5) {
+                piece.style.borderRadius = '50%';
+            }
+
+            brandLink.appendChild(piece);
+
+            setTimeout(() => {
+                piece.remove();
+            }, 800);
+        }
+    }
+
+    brandLink.addEventListener('mouseenter', lanzarConfeti);
+    brandLink.addEventListener('click', lanzarConfeti);
+</script>
+
+</body>
+</html>
